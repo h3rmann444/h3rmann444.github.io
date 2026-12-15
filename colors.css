@@ -1,0 +1,92 @@
+:root {
+            --bg-body: #111315;
+            --bg-header: #16191d;
+            --bg-panel: #1b1e23;
+            --bg-card: #22262c;
+            --bg-inset: #13161a;
+            --bg-btn: #2a2f37;
+            --bg-btn-hover: #343b45;
+
+--text-main: #f3f4f6;
+            --text-body: #e5e7eb;
+            --text-muted: #9ca3af;
+            --border-dark: #0a0b0d;
+            --border-subtle: #2e343d;
+            --panel-bevel-light: rgba(255, 255, 255, 0.08);
+            --panel-bevel-dark: rgba(0, 0, 0, 0.45);
+            --panel-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+            --heading-shadow: 2px 2px 0 #0a0b0d;
+            --sub-heading-shadow: 1px 1px 0 #0a0b0d;
+
+            --mc-grass: #55ff55;
+            --mc-grass-dark: #2e8b2e;
+            --mc-gold: #ffaa00;
+            --mc-aqua: #55ffff;
+            --mc-red: #ff5555;
+            --mc-purple: #aa55ff;
+
+            --code-bg: #101215;
+            --code-text: #55ff55;
+            --tip-bg: rgba(85, 255, 255, 0.07);
+            --tip-border: rgba(85, 255, 255, 0.28);
+            --tip-text: #cffafe;
+            --banner-bg: rgba(85, 255, 85, 0.08);
+            --banner-border: rgba(85, 255, 85, 0.3);
+            --link-color: #55ffff;
+            --ip-color: #55ff55;
+        }
+
+body.light-theme {
+            --bg-body: #eef2f5;
+            --bg-header: #ffffff;
+            --bg-panel: #ffffff;
+            --bg-card: #f8fafc;
+            --bg-inset: #f1f5f9;
+            --bg-btn: #e2e8f0;
+            --bg-btn-hover: #cbd5e1;
+
+--text-main: #0f172a;
+            --text-body: #1e293b;
+            --text-muted: #64748b;
+            --border-dark: #cbd5e1;
+            --border-subtle: #e2e8f0;
+            --panel-bevel-light: rgba(255, 255, 255, 0.9);
+            --panel-bevel-dark: rgba(15, 23, 42, 0.08);
+            --panel-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+            --heading-shadow: none;
+            --sub-heading-shadow: none;
+
+            --mc-grass: #16a34a;
+            --mc-grass-dark: #15803d;
+            --mc-gold: #d97706;
+            --mc-aqua: #0284c7;
+            --mc-red: #dc2626;
+            --mc-purple: #7c3aed;
+
+            --code-bg: #e2e8f0;
+            --code-text: #15803d;
+            --tip-bg: rgba(2, 132, 199, 0.08);
+            --tip-border: rgba(2, 132, 199, 0.25);
+            --tip-text: #0369a1;
+            --banner-bg: rgba(22, 163, 74, 0.08);
+            --banner-border: rgba(22, 163, 74, 0.28);
+            --link-color: #0284c7;
+            --ip-color: #15803d;
+        }
+
+:root {
+    --color-ffffff: #ffffff;
+    --color-0a0b0d: #0a0b0d;
+    --color-rgba-0-0-0-0-18: rgba(0, 0, 0, 0.18);
+    --color-rgba-0-0-0-0-25: rgba(0, 0, 0, 0.25);
+    --color-rgba-85-255-85-0-45: rgba(85, 255, 85, 0.45);
+    --color-rgba-0-0-0-0-55: rgba(0, 0, 0, 0.55);
+    --color-rgba-0-0-0-0-22: rgba(0, 0, 0, 0.22);
+    --color-rgba-0-0-0-0-5: rgba(0, 0, 0, 0.5);
+    --color-rgba-255-85-85-0-14: rgba(255, 85, 85, 0.14);
+    --color-rgba-255-85-85-0-4: rgba(255, 85, 85, 0.4);
+    --color-rgba-255-170-0-0-35: rgba(255, 170, 0, 0.35);
+    --color-rgba-255-170-0-0-45: rgba(255, 170, 0, 0.45);
+    --color-rgba-170-85-255-0-5: rgba(170, 85, 255, 0.5);
+    --color-white: white;
+}
