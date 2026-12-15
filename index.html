@@ -1,511 +1,199 @@
 <!DOCTYPE html>
+
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ОУС — Очередной Уникальный Сервер</title>
-    <link rel="icon" type="image/png" href="data:image/png;base64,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">
-        <link rel="stylesheet" href="colors.css">
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ОУС — Очередной Уникальный Сервер</title>
+<link href="colors.css" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet"/>
+
+<script src="js/theme.js"></script>
 </head>
 <body>
+<header>
+<div class="nav-wrap">
+<div class="brand">
+<div class="server-avatar" role="img" aria-label="Аватарка ОУС"></div>
+<div>
+<div class="brand-title">Очередной Уникальный Сервер</div>
+<div class="brand-sub">ОУС • Minecraft Server</div>
+</div>
+</div>
 
-    <header>
-        <div class="nav-wrap">
-            <div class="brand">
-                <img class="server-avatar" src="data:image/png;base64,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" alt="Аватарка ОУС">
-                <div>
-                    <div class="brand-title">Очередной Уникальный Сервер</div>
-                    <div class="brand-sub">ОУС • Minecraft Server</div>
-                </div>
+<div class="header-right"><nav>
+<button class="mc-tab active" data-target="home">Главная</button>
+<button class="mc-tab" data-target="mechanics">Механики</button>
+<button class="mc-tab" data-target="races">Расы</button>
+<button class="mc-tab" data-target="crafts">Крафты</button>
+<button class="mc-tab" data-target="rules">Правила</button>
+<button class="mc-tab" data-target="donate">Донат</button>
+</nav><div aria-label="Тема оформления" class="theme-switch-row" role="group">
+<button aria-label="Тёмная тема" class="theme-btn" data-theme="dark" id="btn-dark" title="Тёмная тема">🌙</button>
+<button aria-label="Светлая тема" class="theme-btn" data-theme="light" id="btn-light" title="Светлая тема">☀️</button>
+</div></div></div>
+</header>
+<div class="page-container">
+<main>
+<!-- ГЛАВНАЯ -->
+<section class="section-view active" id="sec-home">
+<div class="mc-panel hero-panel">
+<div class="hero-header">
+<div class="hero-avatar" role="img" aria-label="Логотип Очередной Уникальный Сервер"></div>
+<h1>Очередной Уникальный Сервер</h1>
+</div>
+<p>Вы всегда хотели почувствовать себя как в том постановочном СМП с ютуба? А может вы хотели просто повыживать без грифа? Вам надоели вайпы каждый месяц, год или вообще как там вайпы щас делают?</p>
+<p><strong>Тогда ОУС для Вас!</strong></p>
+<p>Мы не боимся экспериментировать с механиками и правилами. Да и тем более, тут решаю не только я (Главный админ, разработчик, создатель и как там ещё себя нахваливают?), но ещё и обычные игроки.</p>
+<ul class="shout-list">
+<li>Хотите расу кошкомальчика? <strong>НАТЕ! ВЫ САМИ ЕЁ ЗАХОТЕЛИ И Я ЕЁ СДЕЛАЛ!!!</strong></li>
+<li>Хотите алчность? <strong>Я ЕЁ ДОБАВЛЮ!</strong></li>
+<li>Хотите дроны? <strong>Я ИХ ДОБАВЛЮ!</strong></li>
+</ul>
+<p>Здесь игроки имеют право выбора, ведь сервер делается не ради денег, а ради исполнения моей мечты: <strong>Сделать сервер, на котором действительно интересно играть!</strong></p>
+<p>Вы спросите, зачем я добавил тогда донат? Потому что мне тоже кушать надо, так ещё и хост оплачивать. Кстати, насчёт хоста, он мощный, и я буду увеличивать тариф по мере прихода игроков, чтобы было минимум лагов.</p>
+</div>
+<div class="mc-panel">
+<h2>🧬 Уникальные механики: Расы</h2>
+<p>Одно из главных — расы. Тут есть привычные фэнтезийные варианты, мои собственные выдумки и идеи игроков, которые я одобрил. Потом всё это приходится балансить, чтобы один игрок не стал ходячей кнопкой «победить всех». Получается по-разному, но я стараюсь.</p>
+<p>При входе вам случайно даётся раса, которую потом <strong>НЕЛЬЗЯ</strong> будет сменить (Бесплатно, хехеххехехе). Чтобы проверить свою расу, просто введите <code>/origin check</code>.</p>
+<div class="mod-tip">
+<strong>Ресурспак:</strong> Ресурспак на сервере для корректного отображения менюшек и некоторых механик, но вы можете его отключить скачав мод <code>my resoursepack my choise</code>, в нём вы можете просто проигнорить ресурспак сервера.
+                    </div>
+</div>
+<div class="mechanics-grid">
+<div class="mc-panel">
+<h2 class="h-red">💀 «Хардкор»</h2>
+<p>По сути, жизни можно получать снова и снова, но есть 1 но: сначала у вас 3 жизни. Потеряли последнюю — отправляетесь в бан на неделю. После окончания бана возвращаетесь с 1 жизнью, а дальше всё по новой. Да, смерть тут умеет оформлять повторные визиты.</p>
+</div>
+<div class="mc-panel">
+<h2 class="h-gold">⛄ Управление големами</h2>
+<p>С помощью команд <code>/golem</code> (Там вылезет список команд) вы можете управлять снеговиками (Которые теперь наносят урон и не умирают от воды, снега и другого), а также железными големами, которые вы сделали.</p>
+</div>
+</div>
+<div class="mc-panel">
+<h2>Ещё кое-что интересное</h2>
+<p>Метла, поводки для игроков, выращивание необычных растений, големы с собственным характером и прочие вещи, которые в обычном выживании выглядят немного подозрительно. Я собрал их отдельно, чтобы главная не превратилась в простыню на три километра.</p>
+<div class="section-actions">
+<button class="mc-action-btn" data-goto="mechanics">Все механики</button>
+<button class="mc-action-btn" data-goto="races">Посмотреть расы</button>
+<button class="mc-action-btn" data-goto="rules">Открыть правила</button>
+</div>
+</div>
+</section>
+<!-- МЕХАНИКИ -->
+<section class="section-view" id="sec-mechanics">
+<div class="mc-panel hero-panel">
+<h1 class="section-title">Механики</h1>
+<p>Здесь собрал игровые штуки, которые можно встретить на ОУС-е. Внутренние названия и техническую начинку оставим за кулисами. А то ещё кто-нибудь решит собрать такой же сервер за вечер, а мне потом придётся придумывать новые глупости.</p>
+<p>Некоторые вещи доступны всем, некоторые зависят от ситуации или особого предмета. Админские инструменты сюда не вываливал.</p>
+</div>
+<div class="feature-grid" data-list="mechanics"></div>
+<div class="mc-panel">
+<p>Некоторые механики ещё могут меняться по мере тестов. Если встретили что-то странное — возможно, это баг. А возможно, так и задумано. С ОУС-ом никогда не знаешь.</p>
+<div class="section-actions">
+<button class="mc-action-btn" data-goto="races">Перейти к расам</button>
+<button class="mc-action-btn" data-goto="rules">Открыть правила</button>
+</div>
+</div>
+</section>
+<!-- КРАФТЫ -->
+<section class="section-view" id="sec-crafts">
+<div class="mc-panel hero-panel">
+<h1 class="section-title">Крафты</h1>
+<p>Здесь собраны конкретные рецепты, которые действительно прописаны на сервере. Где рецепт бесформенный — раскладывать ингредиенты по клеточкам не обязательно. Магия, но легальная.</p>
+</div>
+<div class="feature-grid" data-list="crafts"></div>
+<div class="mc-panel">
+<h2>Напитки</h2>
+<p>Напитки готовятся в котле, а затем часть из них перегоняется и выдерживается в бочках. Например, для пшеничного пива нужны <strong>3 пшеницы</strong>, 8 минут варки и 2 года выдержки в берёзовой бочке; для вина — <strong>5 сладких ягод</strong>, 5 минут варки и 20 лет выдержки в бочке.</p>
+<p>Рецепты напитков и их качество зависят от точного состава и времени. На сайте не перечисляю весь барный справочник — там рецептов много, а печень у игроков одна.</p>
+</div>
+</section>
+<!-- РАСЫ -->
+<section class="section-view" id="sec-races">
+<div class="mc-panel hero-panel">
+<h1 class="section-title">Расы</h1>
+<p>На данный момент в списке <span data-count="races">17</span> рас. При первом входе вам назначается случайная. Бесплатно поменять её нельзя — для смены нужна сфера происхождения. У каждой расы есть свои плюсы, минусы и особенности. Так что выбирайте... хотя сначала сервер выберет за вас.</p>
+<p>Жизнетворец не выпадает при обычном случайном выборе. Его можно получить отдельно.</p>
+</div>
+<div class="origin-count"><span data-count="races">17</span> доступных рас</div>
+<div class="origin-grid" data-list="races"></div>
+<div class="mc-panel">
+<h2>Как проверить свою расу?</h2>
+<p>Введите <code>/origin check</code>. Там же можно посмотреть описание способностей. А если вам выпала раса, которая явно не подходит вашему плану стать фермером, шахтёром или местной угрозой — что ж, удачи.</p>
+<div class="section-actions">
+<button class="mc-action-btn" data-goto="mechanics">Посмотреть остальные механики</button>
+<button class="mc-action-btn" data-goto="donate">Смена расы и донат</button>
+</div>
+</div>
+</section>
+<!-- ПРАВИЛА -->
+<section class="section-view" id="sec-rules">
+<div class="mc-panel">
+<h1 class="section-title">Правила</h1>
+<div class="rule-row">
+<span class="rule-tag">1.1</span>
+<div>Этот список правил длинный я ХЗ чё тут писать кароче сами там ещё можете менять правила я чисто сайт этот буду менять</div>
+</div>
+<div class="rule-row">
+<span class="rule-tag">1.2</span>
+<div>Администрация может кароче выдавать наказания не объясняя причин и не ссылаясь на эти правила кароче как то так но пока я один тут 1 админ.</div>
+</div>
+<div class="rule-row">
+<span class="rule-tag">2.1</span>
+<div>Гриф запрещен, но при этом администрация не имеет права банить загриферевшего игрока, если он заходил последнюю неделю.</div>
+</div>
+<div class="rule-row">
+<span class="rule-tag">2.2</span>
+<div>Запрещены жоские читы (Киллаура, иксрей и т.п. хрень)</div>
+</div>
+<div class="rule-row">
+<span class="rule-tag">2.3</span>
+<div>Запрещены лаг машины</div>
+</div>
+<div class="rule-row">
+<span class="rule-tag">2.4</span>
+<div>Запрещено.</div>
+</div>
+</div>
+</section>
+<!-- ДОНАТ -->
+<section class="section-view" id="sec-donate">
+<div class="mc-panel">
+<h1 class="section-title">Донат</h1>
+<div class="donate-apology">
+<div class="donate-apology-title">ПРОСТИТЕПРОСТИТЕПРОСТИТЕ, МНЕ ТОЖЕ НАДО КУШАТЬ И ХОСТ ПЛАТИТЬ...</div>
+<div class="small-muted">(под звёздами я подразумеваю звёзды телеграм)</div>
+</div>
+<div class="donate-list" data-list="donate"></div>
+<div class="donate-contact">
+<p>Все покупки обсуждаются со мной в телеграмме: <a href="https://t.me/NhmN08" rel="noopener noreferrer" target="_blank">@NhmN08</a></p>
+<p class="small-muted">Иногда старым игрокам, или игрокам которые мне нравятся я могу делать скидки.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- БОКОВОЕ ОКНО СПРАВА -->
+
+</div>
+
+    <footer>
+        <div class="footer-wrap">
+            <div class="footer-info">
+                <div>(c) 2026 Очередной Уникальный Сервер</div>
+                <div>Сайт написал <a href="https://xemiw.ru" target="_blank" rel="noopener noreferrer">Фим</a></div>
             </div>
-            <nav>
-                <button class="mc-tab active" data-target="home" onclick="openSection('home')">Главная</button>
-                <button class="mc-tab" data-target="mechanics" onclick="openSection('mechanics')">Механики</button>
-                <button class="mc-tab" data-target="races" onclick="openSection('races')">Расы</button>
-                <button class="mc-tab" data-target="crafts" onclick="openSection('crafts')">Крафты</button>
-                <button class="mc-tab" data-target="rules" onclick="openSection('rules')">Правила</button>
-                <button class="mc-tab" data-target="donate" onclick="openSection('donate')">Донат</button>
-            </nav>
+            <div class="footer-links">
+                <button class="footer-ip" id="footer-ip" data-ip="ous.gomc.fun" title="Нажмите, чтобы скопировать">ous.gomc.fun</button>
+                <a class="footer-tg" href="https://t.me/OUServer" target="_blank" rel="noopener noreferrer" title="Телеграм-канал" aria-label="Телеграм-канал"></a>
+            </div>
         </div>
-    </header>
-
-    <div class="page-container">
-        <main>
-            <!-- ГЛАВНАЯ -->
-            <section id="sec-home" class="section-view active">
-                <div class="mc-panel hero-panel">
-                    <div class="hero-header">
-                        <img class="hero-avatar" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAPe0lEQVR4nO1b2U8bV9v/jT3ecWzMvhlKEsKaAA0ObRKSqklTqWpStZUqpepFq/5HldpKUW97WalKlKoQRSmN2eKENyw2XjBgYxsvGLxvM3PeC+QjDDYGEtL0e7/fje2Zc84855lnf46Zjz/+mPz444/4XwUrk8nwzjvvnPiDMpkMgsEgQqEQCCEAgFwuB4lEQj8JIZDL5WhtbYVMJgPLsidO174nuFwuJBIJaDQaNDY2Fp0UDAaxublZuBDLguM4sCyLbDaLTCYDQgg4joNIJIJEIkF9fT0uXLgAhmFKEpRKpeByuZDJZJDL5cAwDBiGQXV1NZqbmw+cexwUMMDr9WJ5eRmDg4NIJBJ48eIFUqkUfTsikQgikQjV1dVoaGgoIIZhGBBCwDAMJBIJZDLZsYhVKBQ4d+5cwTWO4xAKhTA5OQm5XA6xWIyWlpZ964vFYpw6depIzytggNvtxgcffAAAB0rAmwbLsqivr0d9fT0AIJvNwuVyUVUCAEIIBEGA1WqlUpfNZlFRUYF4PI6rV68WX3v3j90LmkwmqFQqaLVaiMVi1NbWnsTejgWpVIozZ86UHcdxHARBwMzMTMkxot0/crkcAMBisWBhYQEKhQIcxyEQCMBoNMJqtb4i6W8WLMtCKpVCLpeXHpP/sra2hpaWFgDAkydP8N1330EmkwEAvW6xWODxeNDU1HSSdL9WEEKQzWZL3qcS4PF40NbWhtXVVTQ0NNDN70ZLSwsSicTJUHpC2N7eRl1dXcn7IgAIh8Oorq6GIAh48uQJ3n///aKDI5EIFArFyVB6QlhZWUFNTU3J+yJgR7QVCgVsNhs0Gk1Jg+f1etHc3HwylJ4QBEE40DWywA4DJBIJJBIJzp8/X3KwWCx+7YHIqyCdTh9o4ACA5/kD74sAYGhoCENDQ2AY5sCwOJPJHIPMkwHHcZidnS07rtwLE+UXKzcwHo+X5fabBsuyyOVy1H3vBSGkbD7BAjt6svuzGGZnZ3HlypWyRI2OjkKr1SKXyyGVSmFwcBDhcBh2ux2nTp1CNBqFWq2GVCqFwWCg8xwOB7a2tiCVSnHhwoWyzxGJRHA6nWBZFk6nEzdv3tyn6/nw/cB1crkcFe3dkeBuLC8v48yZMwVS8tdff4HjOAA7ukgIQX6tfExeW1uLUCiEiYkJfPTRRxAEAXK5HFeuXClQtWQyCb/fj6GhIcTjcWxtbR34MvIM+OqrrzAwMICrV68iFovtG0MIKbknuk4ikYBOpwMASCSSfQNyuRw2NzfR0NBAr5nNZvT09IBlWUSjUfzwww/gOA5GoxEajQYMw4BlWXR3d0Oj0YBlWczMzMBut4PjOJhMJiSTSbres2fPYDAYMDMzg+rqakQiEfj9fgCAzWZDMplEJBLB5uYm3ZDP58Pi4iIymQx+++23oirsdDrR1tZ2IANYYMe65zm2l4OTk5P74oK1tTVUVVVhYWEBRqMRd+/eRTweB8dxuHHjBtxuN6xWK/R6PZaXl/Hll1+C53nIZDIMDg4WrDU6OopUKoXR0VHcvHkTUqkUKysrNBDzer2wWq3Y3NzE2bNnIZVK0dvbi7W1NdTW1uLx48eor68veEF5hMNhnD179kAGiBiGoQzYLXaCIGB8fBxDQ0P7DElfXx8SiQQUCgUuXbqEpqYm3Lt3D+fOncP6+jq0Wi1u3LgBj8eD06dPg2EYjI2NoaamBh6PBxsbGwCAUCiEuro6aDQaJBIJzM7OwmKxYGxsDDabDXNzc2hvb0csFsPXX3+N6upqtLa2wmw2QywWQxAEKBQKfPbZZ/skoJz7o7h+/Tqx2+2EEEK2traIzWYj8XicPH78mGSzWXIQ/v77b8LzPJ3rdruJy+Uii4uLZHt7m4yPjxNCCMlms8TtdhOPx0NcLhfxeDyE4zgyNjZGBEGg6/l8PvLo0SPicrlILBYjk5OT5NdffyUOh4NMTEyQ1dVVwvM8+fnnn0koFCImk4kEg8GitK2urhKv13sg/YQQgmvXrlEGEELIf/7zH/Ls2bOyEwVBIDMzM2XHlYLT6SQ+n48QQgjP82RtbY1MTU2RBw8eEEIIsdlshOM4EggESCAQoIy6f/8+CYfDhOd58vvvv5dcf3p6+lB0sBqNBsFgkObXh3FBwI5nkEqlhxOzImhtbaXfBUGA0+nEtWvXsLW1BQBUd/fG8Tdu3IBcLkcqlTqwJnDYiJVlGKZo5lcObW1t1HYcB7v9M8uyuH79OgBQj1QK+WBMoVCgu7u76BhBEIp6tGJggSMYjN0T30DF9lVwWAkQATtvg5QJGP5NyGazR2NAZWUl1tbWcO/evZKM2N7exurq6msj8iRhtVrR1dV1qLEiAGhvb8fy8jI++eQTTE5Ollw0Xxp725FOpw9tA6glqqioQG1tLfR6PZ4/f14wyO/3o6am5pWM3pvEUeikDOjo6MDq6iqam5vR0NCA0dFRbG9vI5fLwW63o729nU7Ku6o8jEYj/c7z/D4GnhSCwSB++uknBINBuN1uzMzM4MmTJ0cq2lAGaLVamoA0Njbi5s2bYFkWRqMRw8PDBZOMRiP1HA6HA6dPn6b38onOwsLCK23uMKipqcHdu3cRCATAsiwMBgPUavWRvBplAMMw+1JQk8mE4eHhfS6vrq6OilkoFKIdm0gkAo/Hg/r6eiSTSfz555+Ynp5GIBAAACwtLRUwhuf5Auk5CC6XC+l0GpFIBMCOUQZ24oGenh6aDCWTybI1gKIMyOVyBQFR/s3vrQI5nU4IgoCpqSk8ePAAfr+fqsTs7Cx0Oh30ej0sFgva29tx6dIl1NbW4uXLl3j69Cn++OMPutbS0hJthAI7qhWPx5HJZArSZb/fj+3tbUilUiwuLgLYqfYKggCj0Yjx8XH4fD4AgFqtPp4K+Hw+Gp5OTEygp6enaAksHA7DYDBgeHgYOp0Od+7cQWVlJRKJBMxmM0ZGRjA9PY3a2lp4vV6k02kIgoBYLIbvv/+e1ujdbjcAoL+/HxzHIZlMwmq1oqKiArOzs7SZIQgCbDYb+vr6YDQa0d/fD2BHeiwWC06dOoX6+nrY7XYQQtDf3388I7ixsYG6ujrMz8+js7MTlZWVRSfwPA+GYRCJRFBRUUGvP3z4EN9++y0WFxcRDAZx8eJFXLt2DXK5HFNTU+js7MT4+DgaGhpACMGjR4/Q3d2NeDwOqVSK+/fvo7q6GlarFUqlEs+fP8fU1BSMRiNqamrwyy+/QCQSYXx8HKlUCtFoFNvb2yCEoKOjA/39/TCbzZRpR2ZAXs+TySQ0Gk3JCdFoFMBO93h3Cf3TTz+FQqFAX18fvvjii4IkpqWlBZubmzAYDKiqqsL09DSuXLkCnufh8/kQCoVw+vRp6HQ6PHz4EB0dHfjwww+p/amsrMTg4CAuX74MrVYLh8MBjuOQzWZx8eJFAIBKpaIlumMZwfykeDyOp0+flpygVCqLXj+oYtzS0oJz586BZVk0NzejtbWVZnsGgwGrq6uQyWQwm837dFgikcDtdmNgYAAOhwN1dXVYWVmB1+vFe++9R8d5PB4qkUfqXdy5c4cQQojJZCKEEJLJZA7Mn3O53KHy7KOA4ziSTqfp990QBIGsr6+TmZkZ4nQ6yf3798nTp0+J3+/ft0Yeh6ln5EH9W55r5XL8k8gCxWIxNVx7DRjDMGhqaqIdaZlMVvTgRn5eLBYrsE3lQFWA/EuywXKnVkKhUEkDXgwFgdD/BeQLrYcFZUAp3xkMBg80im8bjpqwUYXe21+z2WzY3NxEVVXVoVpibwvS6fSRxlMGKBQKxGIxqNVqOBwOSCSSAjfzb0A2mz2yBFAVaG5uhs/nQyaTQSAQeCOnR183FhYWDl3VzoNKgFKpxMrKCnw+H0ZGRl47cW8CHMcduYVPJUAikSAajaKjo+O1eYRwOPxa1jkMfD4fqqqqjjyvIKrheb5okzEPr9cLqVQKlUqF+fn5gv4+IQTz8/NIp9PIZrMYHBzE3NwcVCoVPVpb7O0QQpBMJqFSqY5M/G44nU5cvnz5yPMoA2w2G6qrqw8cHIvFsLS0hDNnzuxrO8/NzSGXy8FgMMBqtSKRSGBhYQE9PT3Y2NjAgwcPoNFo8M0331AJi0QiNPvr7e3d97zNzU0sLy9DJBKht7e3pHhzHFcyRykHyoBoNFo2hMxms7h161ZRQqRSKTY2NvDixQsoFAooFAqcP3+e2hOO47C+vg6LxUI7OkqlEltbW1AqlTCZTMjlchAEgb7JcDiMyspKtLe3Y2JiAsPDw0WrvSsrK2XPAZRlAHBwNBiLxTA2NoZUKgVgR126urqg1WoBAIlEApcvX4ZCoYBYLMbU1BSGh4cRCARACEE8HsfGxgYGBgbomoFAAJ2dnQV9wt1oaGiA1+uFWCzGu+++i6WlJfT19e0bF4/Hy54DKAXKAELIgbV0tVqNkZERmn8LggC73U4ZkMvlqAQFg0HodDqsrKzAZDLRnL6rq6tAVN1uNy24OhwORCIRDAwM0Jre/Pw8VQ2lUlnyMNRRCiB7UaACxUSb53mIxWKsra0VEC8Siei5/lQqVXCE1mQyQa/Xo6enh3qVra0thEIhOiYajSIQCMBkMtHjeTzPw+FwoKOjA8DOsbzFxUUQQiAWi0s2Tl8lkaMMqKqqgt/vh9lshkwmA8/zSKVSSKfTuHTpEsLhMDKZDD16rtfraTU4kUgUiLZarYZer0c6nUYymYTNZoNIJKLSAwB2ux06na7g2u4N5ouqer3+2Js7DCgDMpkMbt26hUQiQQuZ9fX19OjZ7g3uxV7vMTg4CIfDAZ7noVKpMDAwgI2NDdjtdiiVSjQ2NmJ1dRXJZBJqtRpyuRzxeByCIKCpqQmNjY2wWCz4/PPPD7WJV+lYUQbkCx0qlerYPpkQgvX1dcTjcXpSLB6Pw2w2Q6/XQ6vVIpvNYmFhAS9fvsTt27eRSCQQjUbR2dkJrVZL7dDt27cP9UxBEF4p4KIMMJlMiMViUCqVEARhX8tcEARIpVIwDEPbz/mTX/l6Yv6/PDqdjuptsdPlNTU16O3tpW8um83C6/VifX0d6XQaOp0Ora2th6o+zc3NHTn+L8qAq1evYmVlBSMjI0fqrBwXu8VWKpWira2N+vJ4PI7l5WUkk0kQQlBVVYX29vaibnp7e5v2Co4DyoDu7m50dXW9FZWhiooK9PT0ANhRq0gkgtnZWQiCgEwmA4PBAIlEgsXFxWP7/zwOHQj9U2AYBlqtlh6w5DgOCwsLyGazkEqlr/z3nbf7oE8RsCz7SiK/Fyev7G85/p8B/zQB/zT+5xnwXzJ8ELXnt3eXAAAAAElFTkSuQmCC" alt="Логотип Очередной Уникальный Сервер">
-                        <h1>Очередной Уникальный Сервер</h1>
-                    </div>
-                    <p>Вы всегда хотели почувствовать себя как в том постановочном СМП с ютуба? А может вы хотели просто повыживать без грифа? Вам надоели вайпы каждый месяц, год или вообще как там вайпы щас делают?</p>
-                    <p><strong>Тогда ОУС для Вас!</strong></p>
-                    <p>Мы не боимся экспериментировать с механиками и правилами. Да и тем более, тут решаю не только я (Главный админ, разработчик, создатель и как там ещё себя нахваливают?), но ещё и обычные игроки.</p>
-
-                    <ul class="shout-list">
-                        <li>Хотите расу кошкомальчика? <strong>НАТЕ! ВЫ САМИ ЕЁ ЗАХОТЕЛИ И Я ЕЁ СДЕЛАЛ!!!</strong></li>
-                        <li>Хотите алчность? <strong>Я ЕЁ ДОБАВЛЮ!</strong></li>
-                        <li>Хотите дроны? <strong>Я ИХ ДОБАВЛЮ!</strong></li>
-                    </ul>
-
-                    <p>Здесь игроки имеют право выбора, ведь сервер делается не ради денег, а ради исполнения моей мечты: <strong>Сделать сервер, на котором действительно интересно играть!</strong></p>
-                    <p>Вы спросите, зачем я добавил тогда донат? Потому что мне тоже кушать надо, так ещё и хост оплачивать. Кстати, насчёт хоста, он мощный, и я буду увеличивать тариф по мере прихода игроков, чтобы было минимум лагов.</p>
-                </div>
-
-                <div class="mc-panel">
-                    <h2>🧬 Уникальные механики: Расы</h2>
-                    <p>Одно из главных — расы. Тут есть привычные фэнтезийные варианты, мои собственные выдумки и идеи игроков, которые я одобрил. Потом всё это приходится балансить, чтобы один игрок не стал ходячей кнопкой «победить всех». Получается по-разному, но я стараюсь.</p>
-                    <p>При входе вам случайно даётся раса, которую потом <strong>НЕЛЬЗЯ</strong> будет сменить (Бесплатно, хехеххехехе). Чтобы проверить свою расу, просто введите <code>/origin check</code>.</p>
-                    <div class="mod-tip">
-                        <strong>Ресурспак:</strong> Ресурспак на сервере для корректного отображения менюшек и некоторых механик, но вы можете его отключить скачав мод <code>my resoursepack my choise</code>, в нём вы можете просто проигнорить ресурспак сервера.
-                    </div>
-                </div>
-
-                <div class="mechanics-grid">
-                    <div class="mc-panel">
-                        <h2 style="color: var(--mc-red);">💀 «Хардкор»</h2>
-                        <p>По сути, жизни можно получать снова и снова, но есть 1 но: сначала у вас 3 жизни. Потеряли последнюю — отправляетесь в бан на неделю. После окончания бана возвращаетесь с 1 жизнью, а дальше всё по новой. Да, смерть тут умеет оформлять повторные визиты.</p>
-                    </div>
-
-                    <div class="mc-panel">
-                        <h2 style="color: var(--mc-gold);">⛄ Управление големами</h2>
-                        <p>С помощью команд <code>/golem</code> (Там вылезет список команд) вы можете управлять снеговиками (Которые теперь наносят урон и не умирают от воды, снега и другого), а также железными големами, которые вы сделали.</p>
-                    </div>
-                </div>
-
-                <div class="mc-panel">
-                    <h2>Ещё кое-что интересное</h2>
-                    <p>Метла, поводки для игроков, выращивание необычных растений, големы с собственным характером и прочие вещи, которые в обычном выживании выглядят немного подозрительно. Я собрал их отдельно, чтобы главная не превратилась в простыню на три километра.</p>
-                    <div class="section-actions">
-                        <button class="mc-action-btn" onclick="openSection('mechanics')">Все механики</button>
-                        <button class="mc-action-btn" onclick="openSection('races')">Посмотреть расы</button>
-                        <button class="mc-action-btn" onclick="openSection('rules')">Открыть правила</button>
-                    </div>
-                </div>
-            </section>
+    </footer>
 
 
-
-            <!-- МЕХАНИКИ -->
-            <section id="sec-mechanics" class="section-view">
-                <div class="mc-panel hero-panel">
-                    <h1 class="section-title">Механики</h1>
-                    <p>Здесь собрал игровые штуки, которые можно встретить на ОУС-е. Внутренние названия и техническую начинку оставим за кулисами. А то ещё кто-нибудь решит собрать такой же сервер за вечер, а мне потом придётся придумывать новые глупости.</p>
-                    <p>Некоторые вещи доступны всем, некоторые зависят от ситуации или особого предмета. Админские инструменты сюда не вываливал.</p>
-                </div>
-
-                <div class="feature-grid">
-                    <div class="mc-panel feature-card">
-                        <h2>💀 Жизни и возвращение</h2>
-                        <p>При первом входе вы получаете 3 жизни. Каждая смерть отнимает одну, и при гибели играет общий звук. Когда жизни заканчиваются, вас отправляет в бан на 7 дней. После его окончания вы возвращаетесь с 1 жизнью. И так можно продолжать очень долго — если, конечно, вы не научитесь не умирать.</p>
-                        <div class="feature-note">За отдельную плату можно восстановить запас жизней или получить дополнительную.</div>
-                    </div>
-
-                    <div class="mc-panel feature-card">
-                        <h2>Поводок для игроков</h2>
-                        <p>Игрока можно привязать обычным поводком, но только когда у него меньше 75% здоровья. Привязь видна, натягивается на расстоянии и может порваться, если слишком далеко убежать. У цели есть возможность освободиться самостоятельно. Но если не повезёт, вас могут посадить в тюрьму на крупнейшем не постановочном хардкорном сервере.</p>
-                    </div>
-
-                    <div class="mc-panel feature-card">
-                        <h2>Големы — теперь почти отряд</h2>
-                        <p>Созданные вами железные големы и снеговики запоминают хозяина. Их можно собирать в группы, отправлять за собой, ставить на охрану или посылать к выбранной точке. Они умеют держать строй, искать врагов и помогать хозяину, когда на него нападают. Введите <code>/golem</code> — команда выдаст список доступных команд управления.</p>
-                        <p>Можно заключить союз с другим игроком: тогда ваши големы будут считать его и его големов своими. Некоторые препятствия на пути они способны разбирать сами. Снеговики наносят настоящий урон и не погибают от воды или обычного таяния. Да, теперь это маленькая армия. Только у нас вы получите власть, которая и не снилась вашему отцу, при этом даже не покупая админку!</p>
-                    </div>
-
-                    <div class="mc-panel feature-card">
-                        <h2>Мир запоминает ваши шаги</h2>
-                        <p>Если долго ходить по одному месту, поверхность постепенно изнашивается. Трава превращается в вытоптанную землю, снег теряет слои, а некоторые виды камня, песка, льда и других блоков меняют вид после многих шагов.</p>
-                        <p>Заброшенные участки со временем могут восстановиться. Так что дорожки теперь появляются не только потому, что кто-то положил блоки, но и потому, что все ходят по одному маршруту.</p>
-                    </div>
-
-                    <div class="mc-panel feature-card">
-                        <h2>Лесорубу стало проще</h2>
-                        <p>Срубили нижний блок дерева — остальные подходящие брёвна тоже отправятся вниз. Листва после этого опадает быстрее, с привычными дропами и небольшими эффектами. Работает и с деревьями из Нижнего мира.</p>
-                        <div class="feature-note">Посаженные игроками листья не должны исчезать просто так.</div>
-                    </div>
-
-                    <div class="mc-panel feature-card">
-                        <h2>Метла и странные находки</h2>
-                        <p>У метлы свой крафт. Ею можно обрабатывать некоторые блоки и постепенно истощать их, пока они не начнут разрушаться. Иногда из камня, земли и пород выпадают полезные ресурсы, опыт и редкие находки.</p>
-                        <p>У инструмента есть прочность и ограничения на повторную обработку одного места. А если находка окажется слишком ценной, могут появиться люди, которые захотят задать пару вопросов.</p>
-                    </div>
-
-                    <div class="mc-panel feature-card">
-                        <h2>Свои растения и еда</h2>
-                        <p>На сервере есть особое растение с несколькими стадиями роста. За ним нужно следить, дождаться полного созревания и только потом собирать урожай. Из новых ингредиентов можно готовить необычную еду: например, беляш или яичницу на костре.</p>
-                        <p>Некоторые рецепты работают только с выращенными ингредиентами. Подменить их обычными блоками не получится — тут фермерская бюрократия.</p>
-                    </div>
-
-                    <div class="mc-panel feature-card">
-                        <h2>Напитки и последствия</h2>
-                        <p>Напитки готовятся в котле, некоторые проходят дополнительную обработку, а затем могут дозревать в бочках. На результат влияют ингредиенты, время приготовления и сама бочка. Качество отображается прямо в описании предмета.</p>
-                        <p>От крепких напитков персонажа может шатать, чат начинает жить своей жизнью, а при сильном переборе возможны весьма неприятные последствия. После тяжёлого вечера можно обнаружить себя дома. Не спрашивайте, как.</p>
-                    </div>
-
-                    <div class="mc-panel feature-card">
-                        <h2>Смерть оставляет следы</h2>
-                        <p>После гибели вещи можно найти в могиле. Выпавшие предметы не исчезают по обычному таймеру, а с погибших игроков могут выпадать головы с информацией о месте, времени и причине смерти.</p>
-                        <div class="feature-note">Это не повод проверять, насколько далеко можно улететь в лаву. Хотя вы всё равно проверите.</div>
-                    </div>
-
-                    <div class="mc-panel feature-card">
-                        <h2>Голосовой чат</h2>
-                        <p>На сервере присутствует голосовой чат. А командой <code>/disc</code> можно создавать собственные кастомные пластинки — чтобы музыкальное сопровождение вашей базы было именно таким, каким вы его заслужили.</p>
-                    </div>
-
-                    <div class="mc-panel feature-card">
-                        <h2>Опросы и список игроков</h2>
-                        <p>В списке игроков показываются актуальные данные об онлайне и пинге. Периодически можно запускать общие опросы прямо в чате — ответ выбирается нажатием на вариант.</p>
-                    </div>
-
-                    <div class="mc-panel feature-card">
-                        <h2>Кастомизация вас и вашей квартиры</h2>
-                        <p>Кастомизация вас, вашей квартиры абсолютно бесплатно (Не сCUM). А ещё с помощью клика ПКМ кремнём можно менять стойки для брони — самое время поставить их так, будто они знают, что вы сделали прошлым летом.</p>
-                    </div>
-                    <div class="mc-panel feature-card">
-                        <h2>Ещё пара странностей</h2>
-                        <p>Ножницами можно добывать яйца у некоторых существ. За убийство жителей, странствующих торговцев и некоторых хорошо экипированных игроков могут объявиться преследователи. Если метла находит что-то особенно ценное, это тоже может привлечь внимание полиции. Есть и другие мелкие изменения поведения мобов и предметов — часть из них проще обнаружить случайно.</p>
-                    </div>
-                </div>
-
-                <div class="mc-panel">
-                    <p>Некоторые механики ещё могут меняться по мере тестов. Если встретили что-то странное — возможно, это баг. А возможно, так и задумано. С ОУС-ом никогда не знаешь.</p>
-                    <div class="section-actions">
-                        <button class="mc-action-btn" onclick="openSection('races')">Перейти к расам</button>
-                        <button class="mc-action-btn" onclick="openSection('rules')">Открыть правила</button>
-                    </div>
-                </div>
-            </section>
-
-
-            <!-- КРАФТЫ -->
-            <section id="sec-crafts" class="section-view">
-                <div class="mc-panel hero-panel">
-                    <h1 class="section-title">Крафты</h1>
-                    <p>Здесь собраны конкретные рецепты, которые действительно прописаны на сервере. Где рецепт бесформенный — раскладывать ингредиенты по клеточкам не обязательно. Магия, но легальная.</p>
-                </div>
-                <div class="feature-grid">
-                    <div class="mc-panel feature-card">
-                        <h2>🧹 Метла</h2>
-                        <p>Верстак, рецепт 3×3:</p>
-                        <pre class="craft-recipe">Перо | Аметистовый осколок | Перо
-Нить | Блок меди             | Нить
-Нить | Огненный стержень     | Нить</pre>
-                        <p>Метла — инструмент для поиска находок в блоках. Удерживайте ПКМ на подходящих блоках.</p>
-                    </div>
-                    <div class="mc-panel feature-card">
-                        <h2>🍬 Порошок</h2>
-                        <p>Бесформенный крафт: <strong>4 сахарных тростника</strong> в любом расположении. Получается 1 порошок.</p>
-                    </div>
-                    <div class="mc-panel feature-card">
-                        <h2>🥟 Сырой беляш</h2>
-                        <p>Бесформенный крафт: <strong>2 сахара + 2 сырой курицы</strong>. Затем переплавьте сырой беляш в печи — время готовки 10 секунд.</p>
-                    </div>
-                    <div class="mc-panel feature-card">
-                        <h2>🌱 Семена особого папоротника</h2>
-                        <p>Бесформенный крафт: <strong>1 папоротник + 1 костная мука + 1 сахар</strong>.</p>
-                        <p>Для посадки нужна земля или дёрн, под блоком должен находиться костёр, а на высоте двух блоков — стержень Энда.</p>
-                    </div>
-                    <div class="mc-panel feature-card">
-                        <h2>🌿 Трава</h2>
-                        <p>Бесформенный крафт: <strong>4 выращенных особых папоротника</strong>. Обычный папоротник не подойдёт — проверяется именно название выращенного предмета.</p>
-                    </div>
-                    <div class="mc-panel feature-card">
-                        <h2>🍳 Яичница на костре</h2>
-                        <p>Положите яйцо на костёр или костёр душ с помощью ПКМ. Одновременно на одном костре жарится не больше 4 яиц. Время приготовления — 10 секунд.</p>
-                    </div>
-                    <div class="mc-panel feature-card">
-                        <h2>✨ Жизнь</h2>
-                        <p>Особый крафт доступен только расе Жизнетворец: тотем бессмертия располагается над золотым яблоком в центре верстака. Подробности оставим тем, кому действительно повезло с происхождением.</p>
-                    </div>
-                </div>
-                <div class="mc-panel">
-                    <h2>Напитки</h2>
-                    <p>Напитки готовятся в котле, а затем часть из них перегоняется и выдерживается в бочках. Например, для пшеничного пива нужны <strong>3 пшеницы</strong>, 8 минут варки и 2 года выдержки в берёзовой бочке; для вина — <strong>5 сладких ягод</strong>, 5 минут варки и 20 лет выдержки в бочке.</p>
-                    <p>Рецепты напитков и их качество зависят от точного состава и времени. На сайте не перечисляю весь барный справочник — там рецептов много, а печень у игроков одна.</p>
-                </div>
-            </section>
-
-            <!-- РАСЫ -->
-            <section id="sec-races" class="section-view">
-                <div class="mc-panel hero-panel">
-                    <h1 class="section-title">Расы</h1>
-                    <p>На данный момент в списке 17 рас. При первом входе вам назначается случайная. Бесплатно поменять её нельзя — для смены нужна сфера происхождения. У каждой расы есть свои плюсы, минусы и особенности. Так что выбирайте... хотя сначала сервер выберет за вас.</p>
-                    <p>Жизнетворец не выпадает при обычном случайном выборе. Его можно получить отдельно.</p>
-                </div>
-                <div class="origin-count">17 доступных рас</div>
-                <div class="origin-grid">
-                    <article class="origin-card">
-                        <h2>Арахнид</h2>
-                        <p>Лазает по стенам и отлично чувствует себя в паутине. Может создавать паутину из нитей, ловить в ней врагов и чувствовать существ, которые в ней застряли. Паучья жизнь, в общем.</p>
-                    </article>
-                    <article class="origin-card">
-                        <h2>Авиан</h2>
-                        <p>Мягко планирует с высоты и быстрее бегает. Мясо не переваривает, а по утрам может отложить яйцо. Для сна нужна кровать повыше — свежий воздух ему важен.</p>
-                    </article>
-                    <article class="origin-card">
-                        <h2>Ифриторождённый</h2>
-                        <p>Огню он не рад — он с ним буквально родственник. Не получает урон от огня, быстрее двигается и копает, а ещё может метать огненные шары. Яды и голод ему почти не страшны, зато тесные помещения не по душе.</p>
-                    </article>
-                    <article class="origin-card">
-                        <h2>Кошкомальчик ❤️🥵</h2>
-                        <p>Ростом всего 1,6 блока. Кошки к нему тянутся, но руки слабее обычного. Вода причиняет урон, дождь и зелья замедляют, а кольчужные поножи дают скорость. Стрелы иногда сами наводятся на врага, а крик может распугать мобов.</p>
-                    </article>
-                    <article class="origin-card">
-                        <h2>Дварф</h2>
-                        <p>Ростом 0,5 блока. В ближнем бою слабее других, зато руды добывает с эффектом Удачи III, умеет находить полезные материалы в обычных породах и получает бонусы в горах. Арбалет — его лучший друг.</p>
-                    </article>
-                    <article class="origin-card">
-                        <h2>Элитрянин</h2>
-                        <p>Крылья позволяют летать без обычной элитры. Может подбрасывать себя вверх и сильнее атаковать во время полёта. Но кости хрупкие, тяжёлая броня мешает, а столкновения на скорости — плохая идея.</p>
-                    </article>
-                    <article class="origin-card">
-                        <h2>Эндериан</h2>
-                        <p>Потомок жителей Края. Может телепортироваться с помощью жемчуга, причём без обычного урона от телепортации. Вода для него опасна, так что плавание лучше оставить кому-нибудь другому.</p>
-                    </article>
-                    <article class="origin-card">
-                        <h2>Кошколюд</h2>
-                        <p>Криперы боятся его и не взрываются, пока он сам не нападёт первым. Падения ему не страшны, шаги почти не создают вибраций, а кошачья ловкость часто спасает от неприятностей.</p>
-                    </article>
-                    <article class="origin-card">
-                        <h2>Человек</h2>
-                        <p>Обычный человек. Без необычных способностей и без расовых ограничений. Иногда это даже преимущество — никто не заставляет вас выяснять, можно ли вам сейчас стоять под дождём.</p>
-                    </article>
-                    <article class="origin-card">
-                        <h2>Жизнетворец</h2>
-                        <p>Очень хрупкий: всего 2 сердца и рост около одного блока. Может создавать предмет «Жизнь» и забирать жизненную силу у существ. Есть шанс получить эссенцию жизни, а повторить поглощение получится только через 3 минуты. В крошечной форме умеет летать, но не может атаковать и носит только кожаную броню.</p>
-                    </article>
-                    <article class="origin-card">
-                        <h2>Мерлинг</h2>
-                        <p>Рождён для океана: дышит под водой, хорошо видит в глубине, быстрее плавает и может добывать блоки под водой без привычных неудобств. На суше ему тяжело — надолго задерживаться там не стоит.</p>
-                    </article>
-                    <article class="origin-card">
-                        <h2>Ночной эльф</h2>
-                        <p>Ночью может сливаться с тенью и становиться невидимым, если присесть и замереть. Быстрее двигается с луком, стреляет больнее и призывает саблезуба. Мечи и топоры ему даются хуже.</p>
-                    </article>
-                    <article class="origin-card">
-                        <h2>Орк</h2>
-                        <p>Ростом 2,5 блока. Ломает блоки на 20% быстрее, наносит дополнительный урон топорами и может ездить верхом на взрослом волке. В дверные проёмы иногда придётся входить с уважением.</p>
-                    </article>
-                    <article class="origin-card">
-                        <h2>Фантом</h2>
-                        <p>Может переключаться между обычной и призрачной формой. В призрачном облике становится невидимым и проходит сквозь твёрдые блоки, кроме обсидиана. За такую свободу приходится платить ускоренным голодом.</p>
-                    </article>
-                    <article class="origin-card">
-                        <h2>Шалк</h2>
-                        <p>Прочная кожа даёт естественную защиту, а сильные руки помогают ломать камень без кирки. Есть дополнительные 9 слотов, содержимое которых сохраняется после смерти. Щитом пользоваться не может и быстрее устаёт.</p>
-                    </article>
-                    <article class="origin-card">
-                        <h2>Вампир</h2>
-                        <p>Сильный, хорошо видит в темноте и умеет обращаться в летучую мышь. Может становиться невидимым, но солнечный свет обжигает, вода причиняет вред, а рацион состоит из мяса. Щит тоже не подойдёт.</p>
-                    </article>
-                    <article class="origin-card">
-                        <h2>Теплорождённый</h2>
-                        <p>Зависит от света: в темноте быстро теряет силы, а на ярком свету восстанавливается. Питается светом, золотом и некоторыми светящимися продуктами. Огонь и лава лечат его, золотая броня помогает, предметы в руке он может плавить, а вокруг — поджигать существ.</p>
-                    </article>
-                </div>
-                <div class="mc-panel">
-                    <h2>Как проверить свою расу?</h2>
-                    <p>Введите <code>/origin check</code>. Там же можно посмотреть описание способностей. А если вам выпала раса, которая явно не подходит вашему плану стать фермером, шахтёром или местной угрозой — что ж, удачи.</p>
-                    <div class="section-actions">
-                        <button class="mc-action-btn" onclick="openSection('mechanics')">Посмотреть остальные механики</button>
-                        <button class="mc-action-btn" onclick="openSection('donate')">Смена расы и донат</button>
-                    </div>
-                </div>
-            </section>
-
-
-            <!-- ПРАВИЛА -->
-            <section id="sec-rules" class="section-view">
-                <div class="mc-panel">
-                    <h1 class="section-title">Правила</h1>
-
-                    <div class="rule-row">
-                        <span class="rule-tag">1.1</span>
-                        <div>Этот список правил длинный я ХЗ чё тут писать кароче сами там ещё можете менять правила я чисто сайт этот буду менять</div>
-                    </div>
-
-                    <div class="rule-row">
-                        <span class="rule-tag">1.2</span>
-                        <div>Администрация может кароче выдавать наказания не объясняя причин и не ссылаясь на эти правила кароче как то так но пока я один тут 1 админ.</div>
-                    </div>
-
-                    <div class="rule-row">
-                        <span class="rule-tag">2.1</span>
-                        <div>Гриф запрещен, но при этом администрация не имеет права банить загриферевшего игрока, если он заходил последнюю неделю.</div>
-                    </div>
-
-                    <div class="rule-row">
-                        <span class="rule-tag">2.2</span>
-                        <div>Запрещены жоские читы (Киллаура, иксрей и т.п. хрень)</div>
-                    </div>
-
-                    <div class="rule-row">
-                        <span class="rule-tag">2.3</span>
-                        <div>Запрещены лаг машины</div>
-                    </div>
-
-                    <div class="rule-row">
-                        <span class="rule-tag">2.4</span>
-                        <div>Запрещено.</div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ДОНАТ -->
-            <section id="sec-donate" class="section-view">
-                <div class="mc-panel">
-                    <h1 class="section-title">Донат</h1>
-
-                    <div class="donate-apology">
-                        <div class="donate-apology-title">ПРОСТИТЕПРОСТИТЕПРОСТИТЕ, МНЕ ТОЖЕ НАДО КУШАТЬ И ХОСТ ПЛАТИТЬ...</div>
-                        <div style="font-size: 0.9rem; color: var(--text-muted);">(под звёздами я подразумеваю звёзды телеграм)</div>
-                    </div>
-
-                    <div class="donate-list">
-                        <div class="perk-card">
-                            <div>
-                                <div class="perk-name">Полное воскрешение</div>
-                                <div class="perk-desc">Воскрешает вас с 3-мя жизнями.</div>
-                            </div>
-                            <div class="perk-cost">100 рублей / +-85 звёзд</div>
-                        </div>
-
-                        <div class="perk-card">
-                            <div>
-                                <div class="perk-name">Жизнь</div>
-                                <div class="perk-desc">Даёт вам 1 доп жизнь вплоть до бесконечности, смотря скоко заплатите.</div>
-                            </div>
-                            <div class="perk-cost">30 рублей / +-25 звёзд</div>
-                        </div>
-
-                        <div class="perk-card">
-                            <div>
-                                <div class="perk-name">Смена расы</div>
-                                <div class="perk-desc">Я даю вам шар происхождения и вы можете сменить расу.</div>
-                            </div>
-                            <div class="perk-cost">150 рублей / 120 звёзд</div>
-                        </div>
-
-                        <div class="perk-card">
-                            <div>
-                                <div class="perk-name">Раса «Жизнетворец»</div>
-                                <div class="perk-desc">Может крафтить жизни как предмет и превращаться в летающую фею.</div>
-                            </div>
-                            <div class="perk-cost">50 рублей / 40 звёзд</div>
-                        </div>
-
-                        <div class="perk-card">
-                            <div>
-                                <div class="perk-name">Создать свою расу без голосования</div>
-                                <div class="perk-desc">Или если она мне понравится, то я её добавлю XDDD</div>
-                            </div>
-                            <div class="perk-cost">200 рублей / 165 звёзд</div>
-                        </div>
-
-                        <div class="perk-card">
-                            <div>
-                                <div class="perk-name">Создать свою механику без голосования</div>
-                                <div class="perk-desc">Или если она мне также ОЧЕНЬ понравится.</div>
-                            </div>
-                            <div class="perk-cost">300 рублей / 250 звёзд</div>
-                        </div>
-
-                        <div class="perk-card admin-perk">
-                            <div>
-                                <div class="perk-name">Админка</div>
-                                <div class="perk-desc">Без комментариев.</div>
-                            </div>
-                            <div class="perk-cost">1000000$ / 1e9,7 звёзд</div>
-                        </div>
-                    </div>
-
-                    <div class="donate-contact">
-                        <p>Все покупки обсуждаются со мной в телеграмме: <a href="https://t.me/NhmN08" target="_blank" rel="noopener noreferrer">@NhmN08</a></p>
-                        <p style="font-size: 0.92rem; color: var(--text-muted);">Иногда старым игрокам, или игрокам которые мне нравятся я могу делать скидки.</p>
-                    </div>
-                </div>
-            </section>
-        </main>
-
-        <!-- БОКОВОЕ ОКНО СПРАВА -->
-        <aside>
-            <div class="side-widget">
-                <div class="side-header">
-                    <img class="side-avatar" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAPe0lEQVR4nO1b2U8bV9v/jT3ecWzMvhlKEsKaAA0ObRKSqklTqWpStZUqpepFq/5HldpKUW97WalKlKoQRSmN2eKENyw2XjBgYxsvGLxvM3PeC+QjDDYGEtL0e7/fje2Zc84855lnf46Zjz/+mPz444/4XwUrk8nwzjvvnPiDMpkMgsEgQqEQCCEAgFwuB4lEQj8JIZDL5WhtbYVMJgPLsidO174nuFwuJBIJaDQaNDY2Fp0UDAaxublZuBDLguM4sCyLbDaLTCYDQgg4joNIJIJEIkF9fT0uXLgAhmFKEpRKpeByuZDJZJDL5cAwDBiGQXV1NZqbmw+cexwUMMDr9WJ5eRmDg4NIJBJ48eIFUqkUfTsikQgikQjV1dVoaGgoIIZhGBBCwDAMJBIJZDLZsYhVKBQ4d+5cwTWO4xAKhTA5OQm5XA6xWIyWlpZ964vFYpw6depIzytggNvtxgcffAAAB0rAmwbLsqivr0d9fT0AIJvNwuVyUVUCAEIIBEGA1WqlUpfNZlFRUYF4PI6rV68WX3v3j90LmkwmqFQqaLVaiMVi1NbWnsTejgWpVIozZ86UHcdxHARBwMzMTMkxot0/crkcAMBisWBhYQEKhQIcxyEQCMBoNMJqtb4i6W8WLMtCKpVCLpeXHpP/sra2hpaWFgDAkydP8N1330EmkwEAvW6xWODxeNDU1HSSdL9WEEKQzWZL3qcS4PF40NbWhtXVVTQ0NNDN70ZLSwsSicTJUHpC2N7eRl1dXcn7IgAIh8Oorq6GIAh48uQJ3n///aKDI5EIFArFyVB6QlhZWUFNTU3J+yJgR7QVCgVsNhs0Gk1Jg+f1etHc3HwylJ4QBEE40DWywA4DJBIJJBIJzp8/X3KwWCx+7YHIqyCdTh9o4ACA5/kD74sAYGhoCENDQ2AY5sCwOJPJHIPMkwHHcZidnS07rtwLE+UXKzcwHo+X5fabBsuyyOVy1H3vBSGkbD7BAjt6svuzGGZnZ3HlypWyRI2OjkKr1SKXyyGVSmFwcBDhcBh2ux2nTp1CNBqFWq2GVCqFwWCg8xwOB7a2tiCVSnHhwoWyzxGJRHA6nWBZFk6nEzdv3tyn6/nw/cB1crkcFe3dkeBuLC8v48yZMwVS8tdff4HjOAA7ukgIQX6tfExeW1uLUCiEiYkJfPTRRxAEAXK5HFeuXClQtWQyCb/fj6GhIcTjcWxtbR34MvIM+OqrrzAwMICrV68iFovtG0MIKbknuk4ikYBOpwMASCSSfQNyuRw2NzfR0NBAr5nNZvT09IBlWUSjUfzwww/gOA5GoxEajQYMw4BlWXR3d0Oj0YBlWczMzMBut4PjOJhMJiSTSbres2fPYDAYMDMzg+rqakQiEfj9fgCAzWZDMplEJBLB5uYm3ZDP58Pi4iIymQx+++23oirsdDrR1tZ2IANYYMe65zm2l4OTk5P74oK1tTVUVVVhYWEBRqMRd+/eRTweB8dxuHHjBtxuN6xWK/R6PZaXl/Hll1+C53nIZDIMDg4WrDU6OopUKoXR0VHcvHkTUqkUKysrNBDzer2wWq3Y3NzE2bNnIZVK0dvbi7W1NdTW1uLx48eor68veEF5hMNhnD179kAGiBiGoQzYLXaCIGB8fBxDQ0P7DElfXx8SiQQUCgUuXbqEpqYm3Lt3D+fOncP6+jq0Wi1u3LgBj8eD06dPg2EYjI2NoaamBh6PBxsbGwCAUCiEuro6aDQaJBIJzM7OwmKxYGxsDDabDXNzc2hvb0csFsPXX3+N6upqtLa2wmw2QywWQxAEKBQKfPbZZ/skoJz7o7h+/Tqx2+2EEEK2traIzWYj8XicPH78mGSzWXIQ/v77b8LzPJ3rdruJy+Uii4uLZHt7m4yPjxNCCMlms8TtdhOPx0NcLhfxeDyE4zgyNjZGBEGg6/l8PvLo0SPicrlILBYjk5OT5NdffyUOh4NMTEyQ1dVVwvM8+fnnn0koFCImk4kEg8GitK2urhKv13sg/YQQgmvXrlEGEELIf/7zH/Ls2bOyEwVBIDMzM2XHlYLT6SQ+n48QQgjP82RtbY1MTU2RBw8eEEIIsdlshOM4EggESCAQoIy6f/8+CYfDhOd58vvvv5dcf3p6+lB0sBqNBsFgkObXh3FBwI5nkEqlhxOzImhtbaXfBUGA0+nEtWvXsLW1BQBUd/fG8Tdu3IBcLkcqlTqwJnDYiJVlGKZo5lcObW1t1HYcB7v9M8uyuH79OgBQj1QK+WBMoVCgu7u76BhBEIp6tGJggSMYjN0T30DF9lVwWAkQATtvg5QJGP5NyGazR2NAZWUl1tbWcO/evZKM2N7exurq6msj8iRhtVrR1dV1qLEiAGhvb8fy8jI++eQTTE5Ollw0Xxp725FOpw9tA6glqqioQG1tLfR6PZ4/f14wyO/3o6am5pWM3pvEUeikDOjo6MDq6iqam5vR0NCA0dFRbG9vI5fLwW63o729nU7Ku6o8jEYj/c7z/D4GnhSCwSB++uknBINBuN1uzMzM4MmTJ0cq2lAGaLVamoA0Njbi5s2bYFkWRqMRw8PDBZOMRiP1HA6HA6dPn6b38onOwsLCK23uMKipqcHdu3cRCATAsiwMBgPUavWRvBplAMMw+1JQk8mE4eHhfS6vrq6OilkoFKIdm0gkAo/Hg/r6eiSTSfz555+Ynp5GIBAAACwtLRUwhuf5Auk5CC6XC+l0GpFIBMCOUQZ24oGenh6aDCWTybI1gKIMyOVyBQFR/s3vrQI5nU4IgoCpqSk8ePAAfr+fqsTs7Cx0Oh30ej0sFgva29tx6dIl1NbW4uXLl3j69Cn++OMPutbS0hJthAI7qhWPx5HJZArSZb/fj+3tbUilUiwuLgLYqfYKggCj0Yjx8XH4fD4AgFqtPp4K+Hw+Gp5OTEygp6enaAksHA7DYDBgeHgYOp0Od+7cQWVlJRKJBMxmM0ZGRjA9PY3a2lp4vV6k02kIgoBYLIbvv/+e1ujdbjcAoL+/HxzHIZlMwmq1oqKiArOzs7SZIQgCbDYb+vr6YDQa0d/fD2BHeiwWC06dOoX6+nrY7XYQQtDf3388I7ixsYG6ujrMz8+js7MTlZWVRSfwPA+GYRCJRFBRUUGvP3z4EN9++y0WFxcRDAZx8eJFXLt2DXK5HFNTU+js7MT4+DgaGhpACMGjR4/Q3d2NeDwOqVSK+/fvo7q6GlarFUqlEs+fP8fU1BSMRiNqamrwyy+/QCQSYXx8HKlUCtFoFNvb2yCEoKOjA/39/TCbzZRpR2ZAXs+TySQ0Gk3JCdFoFMBO93h3Cf3TTz+FQqFAX18fvvjii4IkpqWlBZubmzAYDKiqqsL09DSuXLkCnufh8/kQCoVw+vRp6HQ6PHz4EB0dHfjwww+p/amsrMTg4CAuX74MrVYLh8MBjuOQzWZx8eJFAIBKpaIlumMZwfykeDyOp0+flpygVCqLXj+oYtzS0oJz586BZVk0NzejtbWVZnsGgwGrq6uQyWQwm837dFgikcDtdmNgYAAOhwN1dXVYWVmB1+vFe++9R8d5PB4qkUfqXdy5c4cQQojJZCKEEJLJZA7Mn3O53KHy7KOA4ziSTqfp990QBIGsr6+TmZkZ4nQ6yf3798nTp0+J3+/ft0Yeh6ln5EH9W55r5XL8k8gCxWIxNVx7DRjDMGhqaqIdaZlMVvTgRn5eLBYrsE3lQFWA/EuywXKnVkKhUEkDXgwFgdD/BeQLrYcFZUAp3xkMBg80im8bjpqwUYXe21+z2WzY3NxEVVXVoVpibwvS6fSRxlMGKBQKxGIxqNVqOBwOSCSSAjfzb0A2mz2yBFAVaG5uhs/nQyaTQSAQeCOnR183FhYWDl3VzoNKgFKpxMrKCnw+H0ZGRl47cW8CHMcduYVPJUAikSAajaKjo+O1eYRwOPxa1jkMfD4fqqqqjjyvIKrheb5okzEPr9cLqVQKlUqF+fn5gv4+IQTz8/NIp9PIZrMYHBzE3NwcVCoVPVpb7O0QQpBMJqFSqY5M/G44nU5cvnz5yPMoA2w2G6qrqw8cHIvFsLS0hDNnzuxrO8/NzSGXy8FgMMBqtSKRSGBhYQE9PT3Y2NjAgwcPoNFo8M0331AJi0QiNPvr7e3d97zNzU0sLy9DJBKht7e3pHhzHFcyRykHyoBoNFo2hMxms7h161ZRQqRSKTY2NvDixQsoFAooFAqcP3+e2hOO47C+vg6LxUI7OkqlEltbW1AqlTCZTMjlchAEgb7JcDiMyspKtLe3Y2JiAsPDw0WrvSsrK2XPAZRlAHBwNBiLxTA2NoZUKgVgR126urqg1WoBAIlEApcvX4ZCoYBYLMbU1BSGh4cRCARACEE8HsfGxgYGBgbomoFAAJ2dnQV9wt1oaGiA1+uFWCzGu+++i6WlJfT19e0bF4/Hy54DKAXKAELIgbV0tVqNkZERmn8LggC73U4ZkMvlqAQFg0HodDqsrKzAZDLRnL6rq6tAVN1uNy24OhwORCIRDAwM0Jre/Pw8VQ2lUlnyMNRRCiB7UaACxUSb53mIxWKsra0VEC8Siei5/lQqVXCE1mQyQa/Xo6enh3qVra0thEIhOiYajSIQCMBkMtHjeTzPw+FwoKOjA8DOsbzFxUUQQiAWi0s2Tl8lkaMMqKqqgt/vh9lshkwmA8/zSKVSSKfTuHTpEsLhMDKZDD16rtfraTU4kUgUiLZarYZer0c6nUYymYTNZoNIJKLSAwB2ux06na7g2u4N5ouqer3+2Js7DCgDMpkMbt26hUQiQQuZ9fX19OjZ7g3uxV7vMTg4CIfDAZ7noVKpMDAwgI2NDdjtdiiVSjQ2NmJ1dRXJZBJqtRpyuRzxeByCIKCpqQmNjY2wWCz4/PPPD7WJV+lYUQbkCx0qlerYPpkQgvX1dcTjcXpSLB6Pw2w2Q6/XQ6vVIpvNYmFhAS9fvsTt27eRSCQQjUbR2dkJrVZL7dDt27cP9UxBEF4p4KIMMJlMiMViUCqVEARhX8tcEARIpVIwDEPbz/mTX/l6Yv6/PDqdjuptsdPlNTU16O3tpW8um83C6/VifX0d6XQaOp0Ora2th6o+zc3NHTn+L8qAq1evYmVlBSMjI0fqrBwXu8VWKpWira2N+vJ4PI7l5WUkk0kQQlBVVYX29vaibnp7e5v2Co4DyoDu7m50dXW9FZWhiooK9PT0ANhRq0gkgtnZWQiCgEwmA4PBAIlEgsXFxWP7/zwOHQj9U2AYBlqtlh6w5DgOCwsLyGazkEqlr/z3nbf7oE8RsCz7SiK/Fyev7G85/p8B/zQB/zT+5xnwXzJ8ELXnt3eXAAAAAElFTkSuQmCC" alt="ОУС">
-                    <span>Сервер ОУС</span>
-                    <div class="ping-bars" aria-hidden="true">
-                        <span></span><span></span><span></span><span></span>
-                    </div>
-                </div>
-
-                <div class="widget-item">
-                    <div class="widget-label">Айпи</div>
-                    <div class="ip-box">
-                        <span class="ip-value" id="ip-addr">ous.gomc.fun</span>
-                        <button class="copy-ip-btn" id="copy-ip-btn" onclick="copyServerIP()">Копировать</button>
-                    </div>
-                </div>
-
-                <div class="widget-item">
-                    <div class="widget-label">Телеграм-канал</div>
-                    <a class="tg-url" href="https://t.me/OUServer" target="_blank" rel="noopener noreferrer">t.me/OUServer</a>
-                </div>
-
-                <div class="widget-item">
-                    <div class="widget-label">Тема оформления</div>
-                    <div class="theme-switch-row">
-                        <button class="theme-btn active" id="btn-dark" onclick="setTheme('dark')">🌙 Тёмная</button>
-                        <button class="theme-btn" id="btn-light" onclick="setTheme('light')">☀️ Белая</button>
-                    </div>
-                </div>
-            </div>
-        </aside>
-    </div>
-
-    <script>
-        function openSection(name) {
-            const section = document.getElementById('sec-' + name);
-            const tab = document.querySelector('.mc-tab[data-target="' + name + '"]');
-            if (!section) return;
-
-            document.querySelectorAll('.section-view').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.mc-tab').forEach(el => el.classList.remove('active'));
-            section.classList.add('active');
-            if (tab) tab.classList.add('active');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function copyServerIP() {
-            const ipText = document.getElementById('ip-addr').innerText;
-            navigator.clipboard.writeText(ipText).then(() => {
-                const btn = document.getElementById('copy-ip-btn');
-                btn.innerText = 'Скопировано!';
-                setTimeout(() => {
-                    btn.innerText = 'Копировать';
-                }, 1800);
-            });
-        }
-
-        function setTheme(theme) {
-            const isLight = theme === 'light';
-            document.body.classList.toggle('light-theme', isLight);
-            document.getElementById('btn-light').classList.toggle('active', isLight);
-            document.getElementById('btn-dark').classList.toggle('active', !isLight);
-            try {
-                localStorage.setItem('ous_theme', theme);
-            } catch (e) {}
-        }
-
-        (function initTheme() {
-            try {
-                const saved = localStorage.getItem('ous_theme');
-                if (saved === 'light' || saved === 'dark') {
-                    setTheme(saved);
-                }
-            } catch (e) {}
-        })();
-    </script>
+<script defer="" src="js/nav.js"></script>
+<script defer="" src="js/copy.js"></script>
+<script defer="" src="js/content.js"></script>
 </body>
 </html>
