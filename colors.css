@@ -1,92 +1,84 @@
+/* ===== Цвета в стиле Minecraft. Всё меняется тут ===== */
+
 :root {
-            --bg-body: #111315;
-            --bg-header: #16191d;
-            --bg-panel: #1b1e23;
-            --bg-card: #22262c;
-            --bg-inset: #13161a;
-            --bg-btn: #2a2f37;
-            --bg-btn-hover: #343b45;
+    /* --- фон страницы: dirt.png + затемнение поверх --- */
+    --dirt-dim: rgba(0, 0, 0, 0.62);
+    --dirt-dim-header: rgba(0, 0, 0, 0.8);
+    --dirt-size: 64px;
 
---text-main: #f3f4f6;
-            --text-body: #e5e7eb;
-            --text-muted: #9ca3af;
-            --border-dark: #0a0b0d;
-            --border-subtle: #2e343d;
-            --panel-bevel-light: rgba(255, 255, 255, 0.08);
-            --panel-bevel-dark: rgba(0, 0, 0, 0.45);
-            --panel-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-            --heading-shadow: 2px 2px 0 #0a0b0d;
-            --sub-heading-shadow: 1px 1px 0 #0a0b0d;
+    /* --- панели (тёмная тема) --- */
+    --panel-face: #262626;
+    --panel-hl: #4d4d4d;
+    --panel-sh: #101010;
+    --panel-line: #000000;
 
-            --mc-grass: #55ff55;
-            --mc-grass-dark: #2e8b2e;
-            --mc-gold: #ffaa00;
-            --mc-aqua: #55ffff;
-            --mc-red: #ff5555;
-            --mc-purple: #aa55ff;
+    /* --- «слоты» внутри панелей (вдавленные) --- */
+    --slot-face: rgba(0, 0, 0, 0.45);
+    --slot-tl: #0b0b0b;
+    --slot-br: #4d4d4d;
 
-            --code-bg: #101215;
-            --code-text: #55ff55;
-            --tip-bg: rgba(85, 255, 255, 0.07);
-            --tip-border: rgba(85, 255, 255, 0.28);
-            --tip-text: #cffafe;
-            --banner-bg: rgba(85, 255, 85, 0.08);
-            --banner-border: rgba(85, 255, 85, 0.3);
-            --link-color: #55ffff;
-            --ip-color: #55ff55;
-        }
+    --text-main: #ffffff;
+    --text-body: #dcdcdc;
+    --text-muted: #a0a0a0;
+    --on-dark: #ffffff;
+
+    /* --- цвета майнкрафта --- */
+    --mc-grass: #55ff55;
+    --mc-gold: #ffaa00;
+    --mc-aqua: #55ffff;
+    --mc-red: #ff5555;
+    --mc-purple: #aa55ff;
+    --link-color: #55ffff;
+    --ip-color: #55ff55;
+    --code-text: #55ff55;
+
+    /* --- КНОПКИ (одинаковые в обеих темах) --- */
+    --btn-line: #000000;
+    --btn-text: #e0e0e0;
+    --btn-text-shadow: #3f3f3f;
+
+    /* обычная */
+    --btn-face: #6f6f6f;
+    --btn-hl: #a5a5a5;
+    --btn-sh: #3d3d3d;
+
+    /* при наведении */
+    --btn-hover-face: #6b78b8;
+    --btn-hover-hl: #a3b0ee;
+    --btn-hover-sh: #38426f;
+    --btn-hover-text: #ffffa0;
+    --btn-hover-text-shadow: #3f3f28;
+
+    /* выбрана (такая же как hover, но зелёная) */
+    --btn-sel-face: #3f9a3f;
+    --btn-sel-hl: #7fe07f;
+    --btn-sel-sh: #1c551c;
+    --btn-sel-text: #ffffa0;
+}
 
 body.light-theme {
-            --bg-body: #eef2f5;
-            --bg-header: #ffffff;
-            --bg-panel: #ffffff;
-            --bg-card: #f8fafc;
-            --bg-inset: #f1f5f9;
-            --bg-btn: #e2e8f0;
-            --bg-btn-hover: #cbd5e1;
+    --dirt-dim: rgba(0, 0, 0, 0.38);
 
---text-main: #0f172a;
-            --text-body: #1e293b;
-            --text-muted: #64748b;
-            --border-dark: #cbd5e1;
-            --border-subtle: #e2e8f0;
-            --panel-bevel-light: rgba(255, 255, 255, 0.9);
-            --panel-bevel-dark: rgba(15, 23, 42, 0.08);
-            --panel-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
-            --heading-shadow: none;
-            --sub-heading-shadow: none;
+    /* светлая панель как инвентарь в майне */
+    --panel-face: #c6c6c6;
+    --panel-hl: #ffffff;
+    --panel-sh: #555555;
+    --panel-line: #000000;
 
-            --mc-grass: #16a34a;
-            --mc-grass-dark: #15803d;
-            --mc-gold: #d97706;
-            --mc-aqua: #0284c7;
-            --mc-red: #dc2626;
-            --mc-purple: #7c3aed;
+    --slot-face: #8b8b8b;
+    --slot-tl: #373737;
+    --slot-br: #ffffff;
 
-            --code-bg: #e2e8f0;
-            --code-text: #15803d;
-            --tip-bg: rgba(2, 132, 199, 0.08);
-            --tip-border: rgba(2, 132, 199, 0.25);
-            --tip-text: #0369a1;
-            --banner-bg: rgba(22, 163, 74, 0.08);
-            --banner-border: rgba(22, 163, 74, 0.28);
-            --link-color: #0284c7;
-            --ip-color: #15803d;
-        }
+    --text-main: #202020;
+    --text-body: #303030;
+    --text-muted: #555555;
 
-:root {
-    --color-ffffff: #ffffff;
-    --color-0a0b0d: #0a0b0d;
-    --color-rgba-0-0-0-0-18: rgba(0, 0, 0, 0.18);
-    --color-rgba-0-0-0-0-25: rgba(0, 0, 0, 0.25);
-    --color-rgba-85-255-85-0-45: rgba(85, 255, 85, 0.45);
-    --color-rgba-0-0-0-0-55: rgba(0, 0, 0, 0.55);
-    --color-rgba-0-0-0-0-22: rgba(0, 0, 0, 0.22);
-    --color-rgba-0-0-0-0-5: rgba(0, 0, 0, 0.5);
-    --color-rgba-255-85-85-0-14: rgba(255, 85, 85, 0.14);
-    --color-rgba-255-85-85-0-4: rgba(255, 85, 85, 0.4);
-    --color-rgba-255-170-0-0-35: rgba(255, 170, 0, 0.35);
-    --color-rgba-255-170-0-0-45: rgba(255, 170, 0, 0.45);
-    --color-rgba-170-85-255-0-5: rgba(170, 85, 255, 0.5);
-    --color-white: white;
+    --mc-grass: #00aa00;
+    --mc-gold: #aa5500;
+    --mc-aqua: #007a7a;
+    --mc-red: #aa0000;
+    --mc-purple: #8a00aa;
+    --link-color: #0000aa;
+    --ip-color: #006600;
+    --code-text: #006600;
 }
