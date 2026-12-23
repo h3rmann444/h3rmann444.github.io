@@ -120,6 +120,8 @@
                 });
             })
             .catch(function (err) {
+                // Если в HTML уже есть статическая версия — оставляем её.
+                if (container.children.length) return;
                 container.innerHTML = '<div class="mc-panel"><p>Не удалось загрузить <code>' + esc(url) +
                     '</code> (' + esc(err.message) + '). Если открываете файл напрямую с диска — нужен локальный сервер.</p></div>';
             });
