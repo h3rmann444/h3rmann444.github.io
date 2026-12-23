@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://h3rmann444.github.io/sitemap.xml
