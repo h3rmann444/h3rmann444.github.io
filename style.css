@@ -103,6 +103,10 @@ nav { display: flex; gap: 6px; flex-wrap: wrap; }
     border: 2px solid var(--btn-line);
     padding: 9px 16px;
     cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     -webkit-appearance: none;
     appearance: none;
     background:
@@ -146,8 +150,8 @@ nav { display: flex; gap: 6px; flex-wrap: wrap; }
 .mc-action-btn:active,
 .theme-btn:active { transform: none; filter: none; }
 
-button:focus { outline: none; }
-button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+button:focus, a:focus { outline: none; }
+button:focus-visible, a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
 .theme-switch-row { display: flex; gap: 6px; }
 
@@ -160,8 +164,10 @@ button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
     flex: 1 0 auto;
 }
 
-.section-view { display: none; }
-.section-view.active { display: block; }
+/* Без JS показываем все разделы подряд — чтобы контент видели поисковики. */
+.section-view { display: block; }
+.js .section-view { display: none; }
+.js .section-view.active { display: block; }
 
 /* ---------- панели ---------- */
 .mc-panel,
@@ -181,6 +187,7 @@ button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
 .mc-panel { padding: 24px 28px; margin-bottom: 22px; }
 .hero-panel { border-left: 6px solid var(--mc-grass); }
+.hero-kicker { margin: 0 0 10px; color: var(--mc-grass); font-size: 0.84rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
 
 .hero-header { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
 
@@ -353,6 +360,18 @@ footer {
 .footer-info { text-align: left; font-size: 0.9rem; line-height: 1.5; }
 .footer-info a { color: #55ffff; text-decoration: none; font-weight: 700; }
 .footer-info a:hover { text-decoration: underline; }
+
+.footer-nav {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 0.88rem;
+}
+.footer-nav a { color: #55ffff; text-decoration: none; }
+.footer-nav a:hover { text-decoration: underline; }
 
 /* ---------- адаптив ---------- */
 @media (max-width: 860px) {
